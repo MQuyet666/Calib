@@ -1,0 +1,5 @@
+../Core/Service/Src/event_queue.c:73:6:EventQueue_Init	2
+../Core/Service/Src/event_queue.c:86:6:EventQueue_Push	4
+../Core/Service/Src/event_queue.c:109:6:EventQueue_Pop	4
+../Core/Service/Src/event_queue.c:132:6:EventQueue_IsEmpty	2
+../Core/Service/Src/event_queue.c:144:9:EventQueue_GetCount	2
