@@ -123,7 +123,6 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    // Event-driven polling loop
     ButtonService_Run(&g_event_queue);
     UARTService_Run(&g_event_queue);
     DeviceFSM_Run(&g_event_queue);
