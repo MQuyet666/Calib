@@ -1,7 +1,0 @@
-../Core/Service/Src/pc_comm_service.c:76:13:rs485_enable_tx	2
-../Core/Service/Src/pc_comm_service.c:86:13:rs485_enable_rx	2
-../Core/Service/Src/pc_comm_service.c:96:13:rs485_transmit	1
-../Core/Service/Src/pc_comm_service.c:106:17:calculate_crc	4
-../Core/Service/Src/pc_comm_service.c:132:6:PCComm_Init	1
-../Core/Service/Src/pc_comm_service.c:153:6:PCComm_SendResult	3
-../Core/Service/Src/pc_comm_service.c:189:6:PCComm_SendError	2

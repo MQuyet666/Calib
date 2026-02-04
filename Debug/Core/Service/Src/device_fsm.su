@@ -1,5 +1,0 @@
-../Core/Service/Src/device_fsm.c:69:13:fsm_idle_handler	16	static
-../Core/Service/Src/device_fsm.c:96:13:fsm_wait_ack_handler	24	static
-../Core/Service/Src/device_fsm.c:128:13:fsm_calibrating_handler	24	static
-../Core/Service/Src/device_fsm.c:182:6:DeviceFSM_Init	16	static
-../Core/Service/Src/device_fsm.c:197:6:DeviceFSM_Run	40	static

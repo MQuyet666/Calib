@@ -1,0 +1,5 @@
+../Core/Src/event_queue.c:16:6:event_queue_init	4	static
+../Core/Src/event_queue.c:22:6:event_queue_push	16	static,ignoring_inline_asm
+../Core/Src/event_queue.c:39:6:event_queue_pop	16	static,ignoring_inline_asm
+../Core/Src/event_queue.c:56:6:event_queue_is_empty	4	static
+../Core/Src/event_queue.c:60:10:event_queue_count	4	static

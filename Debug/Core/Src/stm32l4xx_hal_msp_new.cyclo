@@ -1,0 +1,5 @@
+../Core/Src/stm32l4xx_hal_msp_new.c:11:6:HAL_MspInit	1
+../Core/Src/stm32l4xx_hal_msp_new.c:20:6:HAL_UART_MspInit	5
+../Core/Src/stm32l4xx_hal_msp_new.c:97:6:HAL_UART_MspDeInit	5
+../Core/Src/stm32l4xx_hal_msp_new.c:124:6:HAL_TIM_Base_MspInit	2
+../Core/Src/stm32l4xx_hal_msp_new.c:139:6:HAL_TIM_Base_MspDeInit	2
