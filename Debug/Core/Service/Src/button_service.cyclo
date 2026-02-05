@@ -1,4 +1,0 @@
-../Core/Service/Src/button_service.c:87:13:button_init_gpio	1
-../Core/Service/Src/button_service.c:104:13:button_process	6
-../Core/Service/Src/button_service.c:144:6:ButtonService_Init	1
-../Core/Service/Src/button_service.c:171:6:ButtonService_Run	2

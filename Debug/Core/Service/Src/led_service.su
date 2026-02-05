@@ -1,6 +1,0 @@
-../Core/Service/Src/led_service.c:75:13:led_init_gpio	32	static
-../Core/Service/Src/led_service.c:98:13:led_update_blink	24	static
-../Core/Service/Src/led_service.c:129:13:led_set_hardware	16	static
-../Core/Service/Src/led_service.c:172:6:LEDService_Init	8	static
-../Core/Service/Src/led_service.c:208:6:LEDService_SetState	24	static
-../Core/Service/Src/led_service.c:228:6:LEDService_Run	16	static

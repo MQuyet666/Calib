@@ -1,4 +1,5 @@
 Core/Src/device_fsm.o: ../Core/Src/device_fsm.c ../Core/Inc/device_fsm.h \
+ ../Core/Inc/event_queue.h ../Core/Inc/uart_service.h \
  ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal.h \
  ../Core/Inc/stm32l4xx_hal_conf.h \
  ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_rcc.h \
@@ -24,12 +25,14 @@ Core/Src/device_fsm.o: ../Core/Src/device_fsm.c ../Core/Inc/device_fsm.h \
  ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_flash_ramfunc.h \
  ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_pwr.h \
  ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_pwr_ex.h \
+ ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_tim.h \
+ ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_tim_ex.h \
  ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_uart.h \
  ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_uart_ex.h \
- ../Core/Inc/app_events.h ../Core/Inc/event_queue.h \
- ../Core/Inc/uart_service.h ../Core/Inc/led_service.h \
- ../Core/Inc/pc_comm_service.h
+ ../Core/Inc/led_service.h
 ../Core/Inc/device_fsm.h:
+../Core/Inc/event_queue.h:
+../Core/Inc/uart_service.h:
 ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal.h:
 ../Core/Inc/stm32l4xx_hal_conf.h:
 ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_rcc.h:
@@ -55,10 +58,8 @@ Core/Src/device_fsm.o: ../Core/Src/device_fsm.c ../Core/Inc/device_fsm.h \
 ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_flash_ramfunc.h:
 ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_pwr.h:
 ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_pwr_ex.h:
+../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_tim.h:
+../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_tim_ex.h:
 ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_uart.h:
 ../Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal_uart_ex.h:
-../Core/Inc/app_events.h:
-../Core/Inc/event_queue.h:
-../Core/Inc/uart_service.h:
 ../Core/Inc/led_service.h:
-../Core/Inc/pc_comm_service.h:

@@ -1,0 +1,6 @@
+../Core/Src/led_service.c:32:6:led_service_init	16	static
+../Core/Src/led_service.c:43:6:led_set_state	24	static
+../Core/Src/led_service.c:80:6:led_set_error	16	static
+../Core/Src/led_service.c:86:6:led_update	24	static
+../Core/Src/led_service.c:122:13:led_set_green	16	static
+../Core/Src/led_service.c:132:13:led_set_red	16	static

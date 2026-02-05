@@ -12,7 +12,6 @@ RM := rm -rf
 -include Drivers/STM32L4xx_HAL_Driver/Src/subdir.mk
 -include Core/Startup/subdir.mk
 -include Core/Src/subdir.mk
--include Core/Service/Src/subdir.mk
 -include objects.mk
 
 ifneq ($(MAKECMDGOALS),clean)
@@ -35,34 +34,34 @@ $(wildcard ../makefile.init) \
 $(wildcard ../makefile.targets) \
 
 
-BUILD_ARTIFACT_NAME := SMOKECALIB_BOARD
+BUILD_ARTIFACT_NAME := Smoke_board_calib_v2
 BUILD_ARTIFACT_EXTENSION := elf
 BUILD_ARTIFACT_PREFIX :=
 BUILD_ARTIFACT := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)$(if $(BUILD_ARTIFACT_EXTENSION),.$(BUILD_ARTIFACT_EXTENSION),)
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXECUTABLES += \
-SMOKECALIB_BOARD.elf \
+Smoke_board_calib_v2.elf \
 
 MAP_FILES += \
-SMOKECALIB_BOARD.map \
+Smoke_board_calib_v2.map \
 
 SIZE_OUTPUT += \
 default.size.stdout \
 
 OBJDUMP_LIST += \
-SMOKECALIB_BOARD.list \
+Smoke_board_calib_v2.list \
 
 
 # All Target
 all: main-build
 
 # Main-build Target
-main-build: SMOKECALIB_BOARD.elf secondary-outputs
+main-build: Smoke_board_calib_v2.elf secondary-outputs
 
 # Tool invocations
-SMOKECALIB_BOARD.elf SMOKECALIB_BOARD.map: $(OBJS) $(USER_OBJS) D:\Code\ST\SMOKECALIB_BOARD\STM32L431RCTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "SMOKECALIB_BOARD.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\Code\ST\SMOKECALIB_BOARD\STM32L431RCTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="SMOKECALIB_BOARD.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Smoke_board_calib_v2.elf Smoke_board_calib_v2.map: $(OBJS) $(USER_OBJS) D:\Code\ST\Smoke_board_calib_v2\STM32L431RCTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "Smoke_board_calib_v2.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\Code\ST\Smoke_board_calib_v2\STM32L431RCTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Smoke_board_calib_v2.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
@@ -71,14 +70,14 @@ default.size.stdout: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
 	@echo 'Finished building: $@'
 	@echo ' '
 
-SMOKECALIB_BOARD.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "SMOKECALIB_BOARD.list"
+Smoke_board_calib_v2.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "Smoke_board_calib_v2.list"
 	@echo 'Finished building: $@'
 	@echo ' '
 
 # Other Targets
 clean:
-	-$(RM) SMOKECALIB_BOARD.elf SMOKECALIB_BOARD.list SMOKECALIB_BOARD.map default.size.stdout
+	-$(RM) Smoke_board_calib_v2.elf Smoke_board_calib_v2.list Smoke_board_calib_v2.map default.size.stdout
 	-@echo ' '
 
 secondary-outputs: $(SIZE_OUTPUT) $(OBJDUMP_LIST)
