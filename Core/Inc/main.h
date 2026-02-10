@@ -54,7 +54,10 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
-
+/* UART initialization functions (called from uart_service for reinit) */
+void MX_USART1_UART_Init(void);
+void MX_USART2_UART_Init(void);
+void MX_USART3_UART_Init(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
@@ -76,15 +79,15 @@ void Error_Handler(void);
 #define LED_D0_RED_GPIO_PORT           GPIOC
 
 /* Detector 1 */
-#define LED_D1_GREEN_PIN               GPIO_PIN_6
+#define LED_D1_GREEN_PIN               GPIO_PIN_8
 #define LED_D1_GREEN_GPIO_PORT         GPIOC
-#define LED_D1_RED_PIN                 GPIO_PIN_7
+#define LED_D1_RED_PIN                 GPIO_PIN_9
 #define LED_D1_RED_GPIO_PORT           GPIOC
 
 /* Detector 2 */
-#define LED_D2_GREEN_PIN               GPIO_PIN_8
+#define LED_D2_GREEN_PIN               GPIO_PIN_6
 #define LED_D2_GREEN_GPIO_PORT         GPIOC
-#define LED_D2_RED_PIN                 GPIO_PIN_9
+#define LED_D2_RED_PIN                 GPIO_PIN_7
 #define LED_D2_RED_GPIO_PORT           GPIOC
 
 /* RS485 Driver Enable pin (GPIOC, output push-pull) */

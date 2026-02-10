@@ -15,9 +15,9 @@ typedef struct {
 } LedPins;
 
 static const LedPins led_pins[3] = {
-    {GPIOC, GPIO_PIN_4, GPIOC, GPIO_PIN_5},  // Detector 0
-    {GPIOC, GPIO_PIN_6, GPIOC, GPIO_PIN_7},  // Detector 1
-    {GPIOC, GPIO_PIN_8, GPIOC, GPIO_PIN_9},  // Detector 2
+    {GPIOC, GPIO_PIN_4, GPIOC, GPIO_PIN_5},  // Detector 0: Green PC4, Red PC5
+    {GPIOC, GPIO_PIN_8, GPIOC, GPIO_PIN_9},  // Detector 1: Green PC8, Red PC9
+    {GPIOC, GPIO_PIN_6, GPIOC, GPIO_PIN_7},  // Detector 2: Green PC6, Red PC7
 };
 
 // LED state tracking

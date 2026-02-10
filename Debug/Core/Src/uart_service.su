@@ -1,5 +1,8 @@
-../Core/Src/uart_service.c:22:6:uart_service_init	8	static
-../Core/Src/uart_service.c:32:6:uart_send_command	24	static
-../Core/Src/uart_service.c:39:6:uart_send_to_pc	40	static
-../Core/Src/uart_service.c:56:21:uart_get_handle	16	static
-../Core/Src/uart_service.c:65:6:uart_rx_callback	80	static
+../Core/Src/uart_service.c:26:6:uart_service_init	8	static
+../Core/Src/uart_service.c:35:6:uart_send_command	80	static
+../Core/Src/uart_service.c:57:6:uart_send_to_pc	40	static
+../Core/Src/uart_service.c:74:21:uart_get_handle	16	static
+../Core/Src/uart_service.c:83:6:uart_rx_callback	128	static
+../Core/Src/uart_service.c:165:6:uart_detectors_deinit	32	static
+../Core/Src/uart_service.c:202:6:uart_detectors_reinit	16	static
+../Core/Src/uart_service.c:235:6:uart_detectors_are_initialized	4	static

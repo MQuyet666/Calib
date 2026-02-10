@@ -21,6 +21,7 @@ static void transition_to_calibrating(Detector* det, uint8_t detector_id);
 static void transition_to_idle(Detector* det, uint8_t detector_id);
 static void process_result_frame(Detector* det, uint8_t detector_id);
 static uint16_t calculate_crc16_modbus(uint8_t *data, uint16_t length);
+static bool all_detectors_idle(void);
 
 void fsm_init(void) {
     for (int i = 0; i < NUM_DETECTORS; i++) {
@@ -111,6 +112,9 @@ static void handle_button_event(Detector* det, uint8_t detector_id, Event* event
         return;  // Only process button in IDLE state
     }
     
+    // NOTE: UART reinit is handled once in main loop before broadcast
+    // to avoid multiple reinit calls and delays
+    
     uint8_t cmd = (event->type == EVENT_BUTTON1_PRESSED) ? 
                    CMD_CALIB_EXTERNAL : CMD_CALIB_INTERNAL;
     
@@ -169,7 +173,8 @@ static void transition_to_wait_ack(Detector* det, uint8_t detector_id, uint8_t c
     det->timeout_counter = 0;
     det->rx_index = 0;
     
-    // Send command to detector
+    // Send command to detector immediately (no blocking delay)
+    // UART RX interrupt is already active from reinit
     uart_send_command(detector_id, cmd);
     
     // Turn off LEDs
@@ -191,6 +196,11 @@ static void transition_to_idle(Detector* det, uint8_t detector_id) {
     det->retry_count = 0;
     det->timeout_counter = 0;
     det->rx_index = 0;
+    
+    // Check if all detectors are idle, if so deinitialize UARTs to save power
+    if (all_detectors_idle()) {
+        uart_detectors_deinit();
+    }
 }
 
 static void process_result_frame(Detector* det, uint8_t detector_id) {
@@ -260,4 +270,17 @@ static uint16_t calculate_crc16_modbus(uint8_t *data, uint16_t length) {
     }
 
     return crc;
+}
+
+/**
+ * @brief Check if all detectors are in IDLE state
+ * @return true if all detectors are idle, false otherwise
+ */
+static bool all_detectors_idle(void) {
+    for (int i = 0; i < NUM_DETECTORS; i++) {
+        if (detectors[i].state != STATE_IDLE) {
+            return false;
+        }
+    }
+    return true;
 }

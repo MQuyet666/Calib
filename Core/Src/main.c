@@ -37,9 +37,9 @@ TIM_HandleTypeDef htim6;     // 1ms timer for timeout management
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
-static void MX_USART1_UART_Init(void);
-static void MX_USART2_UART_Init(void);
-static void MX_USART3_UART_Init(void);
+void MX_USART1_UART_Init(void);  // Non-static for reinit from uart_service
+void MX_USART2_UART_Init(void);  // Non-static for reinit from uart_service
+void MX_USART3_UART_Init(void);  // Non-static for reinit from uart_service
 static void MX_LPUART1_UART_Init(void);
 static void MX_TIM6_Init(void);
 
@@ -58,9 +58,8 @@ int main(void)
 
     /* Initialize all configured peripherals */
     MX_GPIO_Init();
-    MX_USART1_UART_Init();
-    MX_USART2_UART_Init();
-    MX_USART3_UART_Init();
+    // NOTE: Detector UARTs (USART1/2/3) are NOT initialized here
+    // They will be initialized on-demand when calibration starts (power saving)
     MX_LPUART1_UART_Init();
     MX_TIM6_Init();
 
@@ -88,7 +87,7 @@ int main(void)
         // Process events from queue
         if (event_queue_pop(&event)) {
             if (event.type == EVENT_PC_COMMAND) {
-                // PC command received - create appropriate button event
+                // PC command received - convert to button event and push back to queue
                 uint8_t cmd = event.data[0];
                 Event calib_event;
                 
@@ -97,14 +96,7 @@ int main(void)
                     calib_event.type = EVENT_BUTTON1_PRESSED;
                     calib_event.detector_id = 0xFF;  // Broadcast
                     calib_event.data_len = 0;
-                    
-                    // Send to all IDLE detectors
-                    for (int i = 0; i < NUM_DETECTORS; i++) {
-                        Detector* det = fsm_get_detector(i);
-                        if (det != NULL && det->state == STATE_IDLE) {
-                            fsm_handle_event(det, i, &calib_event);
-                        }
-                    }
+                    event_queue_push(&calib_event);
                     
                     // Send confirmation to PC
                     const char* msg = "CMD 0x01: External calibration started\r\n";
@@ -117,14 +109,7 @@ int main(void)
                     calib_event.type = EVENT_BUTTON2_PRESSED;
                     calib_event.detector_id = 0xFF;  // Broadcast
                     calib_event.data_len = 0;
-                    
-                    // Send to all IDLE detectors
-                    for (int i = 0; i < NUM_DETECTORS; i++) {
-                        Detector* det = fsm_get_detector(i);
-                        if (det != NULL && det->state == STATE_IDLE) {
-                            fsm_handle_event(det, i, &calib_event);
-                        }
-                    }
+                    event_queue_push(&calib_event);
                     
                     // Send confirmation to PC
                     const char* msg = "CMD 0x02: Internal calibration started\r\n";
@@ -135,10 +120,19 @@ int main(void)
             }
             else if (event.detector_id == 0xFF) {
                 // Broadcast event: send to all IDLE detectors
+                // Reinitialize UARTs once before processing all detectors
+                if (event.type == EVENT_BUTTON1_PRESSED || event.type == EVENT_BUTTON2_PRESSED) {
+                    uart_detectors_reinit();
+                    // Give UART time to stabilize (non-blocking, done once)
+                    HAL_Delay(10);
+                }
+                
                 for (int i = 0; i < NUM_DETECTORS; i++) {
                     Detector* det = fsm_get_detector(i);
                     if (det != NULL && det->state == STATE_IDLE) {
                         fsm_handle_event(det, i, &event);
+                        // Small delay between detector commands for better timing
+                        HAL_Delay(2);
                     }
                 }
             } else {
@@ -209,7 +203,7 @@ void SystemClock_Config(void)
   * @param None
   * @retval None
   */
-static void MX_USART1_UART_Init(void)
+void MX_USART1_UART_Init(void)
 {
     huart1.Instance = USART1;
     huart1.Init.BaudRate = 9600;
@@ -232,7 +226,7 @@ static void MX_USART1_UART_Init(void)
   * @param None
   * @retval None
   */
-static void MX_USART2_UART_Init(void)
+void MX_USART2_UART_Init(void)
 {
     huart2.Instance = USART2;
     huart2.Init.BaudRate = 9600;
@@ -255,7 +249,7 @@ static void MX_USART2_UART_Init(void)
   * @param None
   * @retval None
   */
-static void MX_USART3_UART_Init(void)
+void MX_USART3_UART_Init(void)
 {
     huart3.Instance = USART3;
     huart3.Init.BaudRate = 9600;
@@ -363,6 +357,25 @@ static void MX_GPIO_Init(void)
     /* EXTI interrupt init */
     HAL_NVIC_SetPriority(EXTI15_10_IRQn, 5, 0);
     HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
+
+    /* Configure detector UART pins (TX/RX) as GPIO output LOW for power saving */
+    /* USART1: PA9 (TX), PA10 (RX) - Detector 0 */
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9|GPIO_PIN_10, GPIO_PIN_RESET);
+    GPIO_InitStruct.Pin = GPIO_PIN_9|GPIO_PIN_10;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+    /* USART2: PA2 (TX), PA3 (RX) - Detector 2 */
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2|GPIO_PIN_3, GPIO_PIN_RESET);
+    GPIO_InitStruct.Pin = GPIO_PIN_2|GPIO_PIN_3;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+    /* USART3: PB10 (TX), PB11 (RX) - Detector 1 */
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_10|GPIO_PIN_11, GPIO_PIN_RESET);
+    GPIO_InitStruct.Pin = GPIO_PIN_10|GPIO_PIN_11;
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 }
 
 /**

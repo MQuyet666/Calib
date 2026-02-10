@@ -22,6 +22,11 @@ void uart_send_command(uint8_t detector_id, uint8_t cmd);
 void uart_send_to_pc(uint8_t detector_id, uint8_t* data, uint16_t len);
 UART_HandleTypeDef* uart_get_handle(uint8_t detector_id);
 
+// UART power management
+void uart_detectors_deinit(void);
+void uart_detectors_reinit(void);
+bool uart_detectors_are_initialized(void);
+
 // Called from UART RX interrupt
 void uart_rx_callback(UART_HandleTypeDef* huart);
 
